@@ -74,15 +74,14 @@
     <body class="overflow-x-clip bg-white">
         <header class="contained pt-8 sm:pt-12">
             {{ template "nav" "writing" }}
-
         </header>
 
         <main>
-            <h1 class="sr-only">Kenton Vizdos: Development Log</h1>
+            <h1 class="sr-only">Kenton Vizdos: Full-Stack Engineer in Richmond, VA</h1>
 
             {{ $total := len . }} {{ range $i, $post := . }}{{ if eq $i 0 }}
             <section
-                aria-label="Latest post"
+                aria-labelledby="latest-heading"
                 class="relative isolate px-6 pt-16 pb-20 text-center sm:pt-20 sm:pb-24"
             >
                 <div
@@ -96,7 +95,8 @@
                     </div>
                 </div>
 
-                <p
+                <h2
+                    id="latest-heading"
                     class="inline-flex items-center gap-2 font-content text-sm font-medium text-primary-600"
                 >
                     <span
@@ -104,18 +104,19 @@
                         class="h-1.5 w-1.5 rounded-full bg-primary-500"
                     ></span>
                     Latest post
-                </p>
-                <article class="group relative mx-auto mt-4 max-w-3xl">
-                    <h2
+                </h2>
+                <article class="group relative mx-auto mt-4 max-w-3xl" aria-labelledby="latest-post-title">
+                    <h3
                         class="font-header text-3xl font-bold leading-tight tracking-wide text-primary-900 transition-colors group-hover:text-primary-600 sm:text-5xl"
                         style="view-transition-name: post-{{ TagToURL $post.Title }}"
                     >
                         <a
+                            id="latest-post-title"
                             href="{{ $post.Slug }}"
                             class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600"
                             >{{ $post.Title }}</a
                         >
-                    </h2>
+                    </h3>
                     <p
                         class="mx-auto mt-4 max-w-[56ch] font-content text-lg leading-8 text-slate-700"
                         style="view-transition-name: summary-{{ TagToURL $post.Title }}; view-transition-class: post-text"
@@ -195,60 +196,89 @@
                 </div>
             </section>
 
-            <section aria-labelledby="posts-heading" class="mt-16">
-                <div class="mt-6">
-                    {{ $prevYear := 0 }} {{ range $i, $post := . }}{{ if $i }}
-                    {{ $year := $post.PublishedAt.Year }} {{ $newYear := ne $year
-                    $prevYear }}{{ $prevYear = $year }}
-                    <div
-                        class="grid gap-x-8 sm:grid-cols-[6rem_minmax(0,1fr)] {{ if and $newYear (gt $i 1) }}mt-6{{ end }}"
-                    >
-                        <p
-                            class="font-content text-sm text-slate-400 sm:pt-4 {{ if not $newYear }}hidden sm:block sm:invisible{{ else }}pt-4{{ end }}"
-                        >
-                            {{ $year }}
-                        </p>
-                        <article class="group relative max-w-[44rem] py-3">
-                            <h3
-                                class="flex items-center font-header text-lg font-semibold tracking-wide text-primary-900 transition-colors group-hover:text-primary-600"
-                                style="view-transition-name: post-{{ TagToURL $post.Title }}"
-                            >
-                                {{ if (contains $post.Tags "Snippets") }}
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                    aria-hidden="true"
-                                    class="mr-2 h-4 shrink-0 text-slate-500"
+            <div aria-labelledby="posts-heading" class="mt-16">
+                {{ $posts := . }}
+                {{ $prevYear := 0 }}
+
+                {{ range $i, $post := $posts }}
+                    {{ if $i }}
+                        {{ $year := $post.PublishedAt.Year }}
+                        {{ if ne $year $prevYear }}
+                            {{ $prevYear = $year }}
+
+                            <div class="mt-6 grid gap-x-8 sm:grid-cols-[6rem_minmax(0,1fr)]">
+                                <h2
+                                    id="year-{{ $year }}"
+                                    class="font-content pt-4 text-sm text-slate-600"
                                 >
-                                    <path
-                                        stroke="none"
-                                        d="M0 0h24v24H0z"
-                                        fill="none"
-                                    />
-                                    <path
-                                        d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm-1.553 11.106a1 1 0 0 0 -1.341 .447l-1 2a1 1 0 0 0 0 .894l1 2a1 1 0 0 0 1.341 .447l.102 -.058a1 1 0 0 0 .345 -1.283l-.776 -1.553l.776 -1.553a1 1 0 0 0 -.447 -1.341m4.447 .447a1 1 0 0 0 -1.341 -.447l-.102 .058a1 1 0 0 0 -.345 1.283l.774 1.553l-.775 1.553a1 1 0 0 0 1.788 .894l1 -2a1 1 0 0 0 0 -.894z"
-                                    />
-                                    <path d="M19 7h-4l-.001 -4.001z" />
-                                </svg>
-                                {{ end }}
-                                <a
-                                    href="{{ $post.Slug }}"
-                                    class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600"
-                                    >{{ $post.Title }}</a
-                                >
-                            </h3>
-                            <p
-                                class="mt-1 font-content leading-7 text-slate-700"
-                                style="view-transition-name: summary-{{ TagToURL $post.Title }}; view-transition-class: post-text"
-                            >
-                                {{ $post.Summary }}
-                            </p>
-                            <div class="mt-2">{{ template "meta" $post }}</div>
-                        </article>
-                    </div>
-                    {{ end }}{{ end }}
-                </div>
+                                    <span class="sr-only">Posts from </span>
+                                    {{ $year }}
+                                </h2>
+
+                                <ul class="list-none" aria-labelledby="year-{{ $year }}">
+                                    {{ range $j, $item := $posts }}
+                                        {{ if and $j (eq $item.PublishedAt.Year $year) }}
+                                            <li
+                                                class=" py-3"
+                                            >
+                                                <article aria-labelledby="post-{{ TagToURL $item.Title }}">
+                                                    <a
+                                                        class="group relative block max-w-[44rem] rounded-md
+                                                                focus-visible:outline-2
+                                                                focus-visible:outline-offset-4
+                                                                       focus-visible:outline-primary-600"
+                                                        href="{{ $item.Slug }}"
+                                                        aria-labelledby="post-{{ TagToURL $item.Title }}"
+                                                    >
+                                                        <h3
+                                                            id="post-{{ TagToURL $item.Title }}"
+                                                            class="flex items-center font-header text-lg font-semibold tracking-wide text-primary-900 transition-colors group-hover:text-primary-600"
+                                                            style="view-transition-name: post-{{ TagToURL $item.Title }}"
+                                                        >
+                                                            {{ if (contains $item.Tags "Snippets") }}
+                                                                <svg
+                                                                    xmlns="http://www.w3.org/2000/svg"
+                                                                    viewBox="0 0 24 24"
+                                                                    fill="currentColor"
+                                                                    aria-hidden="true"
+                                                                    class="mr-2 h-4 shrink-0 text-slate-500"
+                                                                >
+                                                                    <path
+                                                                        stroke="none"
+                                                                        d="M0 0h24v24H0z"
+                                                                        fill="none"
+                                                                    />
+                                                                    <path
+                                                                        d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm-1.553 11.106a1 1 0 0 0 -1.341 .447l-1 2a1 1 0 0 0 0 .894l1 2a1 1 0 0 0 1.341 .447l.102 -.058a1 1 0 0 0 .345 -1.283l-.776 -1.553l.776 -1.553a1 1 0 0 0 -.447 -1.341m4.447 .447a1 1 0 0 0 -1.341 -.447l-.102 .058a1 1 0 0 0 -.345 1.283l.774 1.553l-.775 1.553a1 1 0 0 0 1.788 .894l1 -2a1 1 0 0 0 0 -.894z"
+                                                                    />
+                                                                    <path d="M19 7h-4l-.001 -4.001z" />
+                                                                </svg>
+                                                            {{ end }}
+
+                                                            {{ $item.Title }}
+                                                        </h3>
+
+                                                        <p
+                                                            id="summary-{{ TagToURL $item.Title }}"
+                                                            class="mt-1 font-content leading-7 text-slate-700"
+                                                            style="view-transition-name: summary-{{ TagToURL $item.Title }}; view-transition-class: post-text"
+                                                        >
+                                                            {{ $item.Summary }}
+                                                        </p>
+                                                    </a>
+
+                                                    <footer class="mt-2">
+                                                        {{ template "meta" $item }}
+                                                    </footer>
+                                                </article>
+                                            </li>
+                                        {{ end }}
+                                    {{ end }}
+                                </ul>
+                            </div>
+                        {{ end }}
+                    {{ end }}
+                {{ end }}
             </section>
             </div>
         </main>

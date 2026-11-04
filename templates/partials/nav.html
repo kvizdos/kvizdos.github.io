@@ -1,48 +1,76 @@
-{{/*
-    Site navbar. "Kenton Vizdos" is the first breadcrumb; pages add their own
-    crumbs between nav-start and nav-end:
 
+{{/*
+    Site navbar.
+
+    Usage without breadcrumbs:
+        {{ template "nav" "writing" }}
+
+    Usage with breadcrumbs:
         {{ template "nav-start" true }}
-        {{ template "crumb-sep" "" }}<li aria-current="page">About</li>
+        {{ template "crumb-sep" "" }}
+        <li aria-current="page">About</li>
         {{ template "nav-end" "about" }}
 
-    nav-start takes whether the page has crumbs (true hides the name text on
-    small screens so the crumbs fit; the avatar stays as the home link).
-    crumb-sep takes extra classes for the separator ("" for none).
-    nav-end takes the active menu item: "writing", "about", "speaking", or "".
-    Pages without breadcrumbs can use {{ template "nav" "writing" }}.
+    nav-start:
+        true  = Breadcrumb navigation
+        false = Plain home link
+
+    nav-end:
+        "writing", "about", "speaking", or ""
 */}}
 
 {{ define "nav-start" }}
-<div class="flex items-center gap-4 font-content text-xs text-slate-600">
-    <nav aria-label="Breadcrumb" class="min-w-0">
+<div class="flex items-center gap-4 font-content text-sm text-slate-600">
+    {{ if . }}
+    <nav aria-label="Breadcrumb" class="min-w-0 flex-1">
         <ol class="flex min-w-0 items-center gap-2">
             <li class="shrink-0">
+    {{ else }}
+    <div class="min-w-0 shrink-0">
+    {{ end }}
+
                 <a
                     href="/"
                     rel="author"
-                    class="h-card p-author u-url flex items-center gap-3 hover:text-primary-700"
+                    class="h-card p-author u-url inline-flex min-h-10 items-center gap-3 rounded-sm
+                           hover:text-primary-700
+                           focus-visible:outline-2
+                           focus-visible:outline-offset-4
+                           focus-visible:outline-primary-600"
                 >
                     <img
                         src="/assets/icon.webp"
                         alt=""
-                        class="u-photo w-6 rounded-full"
+                        width="24"
+                        height="24"
+                        class="u-photo h-6 w-6 rounded-full"
                     />
-                    <span
-                        class="p-name {{ if . }}sr-only sm:not-sr-only{{ end }}"
-                        >Kenton Vizdos</span
-                    >
+
+                    <span class="p-name {{ if . }}sr-only sm:not-sr-only{{ end }}">
+                        Kenton Vizdos
+                    </span>
                 </a>
+
+    {{ if . }}
             </li>
+    {{ else }}
+    </div>
+    {{ end }}
 {{ end }}
 
+
 {{ define "crumb-sep" }}
-<li aria-hidden="true" class="shrink-0 text-slate-400 {{ . }}">
+<li
+    aria-hidden="true"
+    class="shrink-0 text-slate-400 {{ . }}"
+>
     <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
         fill="currentColor"
-        class="h-4"
+        aria-hidden="true"
+        focusable="false"
+        class="h-4 w-4"
     >
         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
         <path
@@ -52,48 +80,113 @@
 </li>
 {{ end }}
 
+
 {{ define "nav-end" }}
+    {{/*
+        Breadcrumb closure.
+
+        nav-end does not receive the breadcrumb flag, so the
+        standalone nav template below handles the no-crumb case
+        by passing an internal value.
+    */}}
+
+    {{ $active := . }}
+    {{ $hasCrumbs := true }}
+
+    {{ if eq . "__home_writing" }}
+        {{ $active = "writing" }}
+        {{ $hasCrumbs = false }}
+    {{ else if eq . "__home_about" }}
+        {{ $active = "about" }}
+        {{ $hasCrumbs = false }}
+    {{ else if eq . "__home_speaking" }}
+        {{ $active = "speaking" }}
+        {{ $hasCrumbs = false }}
+    {{ else if eq . "__home_none" }}
+        {{ $active = "" }}
+        {{ $hasCrumbs = false }}
+    {{ end }}
+
+    {{ if $hasCrumbs }}
         </ol>
     </nav>
+    {{ end }}
 
-    <nav aria-label="Main" class="ml-auto shrink-0">
-        <ul class="flex items-center gap-5">
+    <nav aria-label="Main" class="ml-auto">
+        <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5">
+
             <li>
                 <a
                     href="/"
-                    {{ if eq . "writing" }}aria-current="page"{{ end }}
-                    class="{{ if eq . "writing" }}font-medium text-primary-800{{ else }}hover:text-primary-700{{ end }}"
-                    >Writing</a
+                    {{ if eq $active "writing" }}aria-current="page"{{ end }}
+                    class="inline-flex min-h-10 items-center rounded-sm
+                           focus-visible:outline-2
+                           focus-visible:outline-offset-2
+                           focus-visible:outline-primary-600
+                           {{ if eq $active "writing" }}
+                               font-medium text-primary-800
+                           {{ else }}
+                               hover:text-primary-700
+                           {{ end }}"
                 >
+                    Writing
+                </a>
             </li>
+
             <li>
                 <a
                     href="/about"
-                    {{ if eq . "about" }}aria-current="page"{{ end }}
-                    class="{{ if eq . "about" }}font-medium text-primary-800{{ else }}hover:text-primary-700{{ end }}"
-                    >About</a
+                    {{ if eq $active "about" }}aria-current="page"{{ end }}
+                    class="inline-flex min-h-10 items-center rounded-sm
+                           focus-visible:outline-2
+                           focus-visible:outline-offset-2
+                           focus-visible:outline-primary-600
+                           {{ if eq $active "about" }}
+                               font-medium text-primary-800
+                           {{ else }}
+                               hover:text-primary-700
+                           {{ end }}"
                 >
+                    About
+                </a>
             </li>
-            <li class="hidden sm:block">
+
+            <li>
                 <a
                     href="/speaking"
-                    {{ if eq . "speaking" }}aria-current="page"{{ end }}
-                    class="{{ if eq . "speaking" }}font-medium text-primary-800{{ else }}hover:text-primary-700{{ end }}"
-                    >Speaking</a
+                    {{ if eq $active "speaking" }}aria-current="page"{{ end }}
+                    class="inline-flex min-h-10 items-center rounded-sm
+                           focus-visible:outline-2
+                           focus-visible:outline-offset-2
+                           focus-visible:outline-primary-600
+                           {{ if eq $active "speaking" }}
+                               font-medium text-primary-800
+                           {{ else }}
+                               hover:text-primary-700
+                           {{ end }}"
                 >
+                    Speaking
+                </a>
             </li>
-            <li class="flex items-center gap-2">
+
+            <li class="flex items-center gap-1">
                 <a
                     href="https://github.com/kvizdos"
                     rel="me"
                     aria-label="Kenton Vizdos on GitHub"
-                    class="hover:text-primary-500"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-sm
+                           hover:text-primary-700
+                           focus-visible:outline-2
+                           focus-visible:outline-offset-2
+                           focus-visible:outline-primary-600"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
                         fill="currentColor"
-                        class="w-5 duration-200"
+                        aria-hidden="true"
+                        focusable="false"
+                        class="h-5 w-5"
                     >
                         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                         <path
@@ -101,17 +194,24 @@
                         />
                     </svg>
                 </a>
+
                 <a
                     href="https://www.linkedin.com/in/kentonvizdos/"
                     rel="me"
                     aria-label="Kenton Vizdos on LinkedIn"
-                    class="hover:text-primary-500"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-sm
+                           hover:text-primary-700
+                           focus-visible:outline-2
+                           focus-visible:outline-offset-2
+                           focus-visible:outline-primary-600"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
                         fill="currentColor"
-                        class="w-5 duration-200"
+                        aria-hidden="true"
+                        focusable="false"
+                        class="h-5 w-5"
                     >
                         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                         <path
@@ -125,4 +225,17 @@
 </div>
 {{ end }}
 
-{{ define "nav" }}{{ template "nav-start" false }}{{ template "nav-end" . }}{{ end }}
+
+{{ define "nav" }}
+    {{ template "nav-start" false }}
+
+    {{ if eq . "writing" }}
+        {{ template "nav-end" "__home_writing" }}
+    {{ else if eq . "about" }}
+        {{ template "nav-end" "__home_about" }}
+    {{ else if eq . "speaking" }}
+        {{ template "nav-end" "__home_speaking" }}
+    {{ else }}
+        {{ template "nav-end" "__home_none" }}
+    {{ end }}
+{{ end }}

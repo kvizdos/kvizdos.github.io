@@ -55,11 +55,13 @@
             }
         </script>
     </head>
-    <body class="h-entry">
-        <header
-            class="mt-8 sm:mt-12 contained mb-12 pb-12 border-b border-slate-100"
-        >
-            <div class="mb-8">
+    <body>
+        <a href="#post" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-white focus:p-3 focus:text-primary-900 focus:outline-2 focus:outline-primary-600">
+            Skip to article content
+        </a>
+
+        <header class="contained mt-8 mb-8 sm:mt-12">
+            <div>
                 {{ template "nav-start" true }}
                 {{ if .Tags }}{{ template "crumb-sep" "" }}
                 <li class="min-w-0 truncate">
@@ -70,17 +72,18 @@
                     >
                 </li>
                 {{ end }}{{ template "crumb-sep" "hidden sm:block" }}
-                <li class="hidden min-w-0 sm:block" aria-current="page">
-                    <a
-                        href="{{ .Slug }}"
-                        class="u-url block truncate text-primary-900 hover:text-primary-700"
-                        >{{ .Title }}</a
-                    >
+                <li class="hidden min-w-0 truncate text-primary-900 sm:block" aria-current="page">
+                    <span class="block truncate">{{ .Title }}</span>
                 </li>
                 {{ template "nav-end" "writing" }}
             </div>
+        </header>
 
-            <h1
+        <main>
+            <article class="h-entry" aria-labelledby="post-title">
+                <link class="u-url" href="{{ .URL }}" />
+                <header class="contained mb-12 border-b border-slate-100 pb-12">
+            <h1 id="post-title"
                 class="mt-4 max-w-[24ch] tracking-wide leading-14 font-header text-4xl font-bold text-primary-900 p-name"
                 style="view-transition-name: post-{{ TagToURL .Title }}"
             >
@@ -100,11 +103,15 @@
                     class="dt-published inline-block"
                     datetime="{{ isoDate .PublishedAt }}"
                     style="view-transition-name: date-{{ TagToURL .Title }}; view-transition-class: post-text"
-                    >{{ formatDate "Jan 2, 2006" .PublishedAt }}</time
+                    >
+                        <span id="published-date" class="sr-only">Published on {{ formatDate "Jan 2, 2006" .PublishedAt }}</span>
+                        <span aria-hidden="true">{{ formatDate "Jan 2, 2006" .PublishedAt }}</span>
+                    </time
                 >
-                &middot; {{ .ReadingMinutes }} min read{{ if not
-                (.UpdatedAt.Equal .PublishedAt) }} &middot; Updated
+                <span aria-hidden="true">&middot; </span>{{ .ReadingMinutes }} min read{{ if not
+                (.UpdatedAt.Equal .PublishedAt) }} <span aria-hidden="true">&middot; Updated</span>
                 <time
+                    aria-label="Last updated {{ formatDate "Jan 2, 2006" .UpdatedAt }}"
                     class="dt-updated"
                     datetime="{{ isoDate .UpdatedAt }}"
                     >{{ formatDate "Jan 2, 2006" .UpdatedAt }}</time
@@ -115,15 +122,26 @@
                     class="hidden text-slate-300 sm:inline"
                     >&middot;</span
                 >
-                <span class="basis-full sm:basis-auto"
-                    >Filed under {{ range $i, $t := .Tags }}{{ if $i
-                    }}<span aria-hidden="true" class="mx-1 text-slate-300"
-                        >/</span
-                    >{{ end }}<a
-                        href="/tags/{{ TagToURL $t }}"
-                        class="p-category underline-offset-2 hover:text-primary-700 hover:underline"
-                        >{{ $t }}</a
-                    >{{ end }}</span
+            <div class="basis-full sm:basis-auto">
+                <span id="tags-label" class="not-sr-only">Filed under</span>
+                <ul class="inline-flex flex-wrap items-center" aria-labelledby="tags-label">
+                    {{ range $i, $t := .Tags }}
+                    <li class="inline-flex items-center">
+                        {{ if $i }}
+                        <span aria-hidden="true" class="mx-1 text-slate-300">/</span>
+                        {{ end }}
+                        <a
+                            href="/tags/{{ TagToURL $t }}"
+                            class="p-category rounded-sm underline-offset-2
+                                   hover:text-primary-700 hover:underline
+                                   focus-visible:outline-2
+                                   focus-visible:outline-offset-2
+                                   focus-visible:outline-primary-600"
+                        >{{ $t }}</a>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div></span
                 >{{ end }}
             </p>
             {{ $presented := .RawMetadata.Presented }}
@@ -132,7 +150,7 @@
                 href="{{ . }}"
                 target="_blank"
                 rel="noopener"
-                class="group mt-8 flex w-fit items-center gap-4"
+                class="group mt-8 flex w-fit items-center gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600"
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -171,12 +189,12 @@
                 {{ template "presented" . }}
             </p>
             {{ end }}{{ end }}
-        </header>
+                </header>
 
         {{ if .ToC }}
         <details class="group contained mb-8 lg:hidden">
             <summary
-                class="flex cursor-pointer list-none items-center gap-2 font-content text-sm text-slate-500 hover:text-primary-700 [&::-webkit-details-marker]:hidden"
+                class="flex cursor-pointer list-none items-center gap-2 rounded-sm font-content text-sm text-slate-600 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600 [&::-webkit-details-marker]:hidden"
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -191,7 +209,7 @@
                 </svg>
                 {{ if contains .Tags "Snippets" }}Jump to file{{ else }}On this page{{ end }}
             </summary>
-            <nav aria-label="Table of contents" class="toc mt-3 pl-6">
+            <nav aria-label="Table of contents" class="toc mt-3 pl-6 [&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-primary-600">
                 {{ .ToC }}
             </nav>
         </details>
@@ -230,9 +248,7 @@
             </p>
         </aside>
         {{ end }}
-        <main id="post">
-            <div class="e-content">{{.Body}}</div>
-        </main>
+        <div id="post" class="e-content scroll-mt-8">{{ .Body }}</div>
 
         {{ if .Syndications }}
         <p class="mt-12 flex flex-wrap gap-x-6 gap-y-1 font-content text-sm">
@@ -257,7 +273,7 @@
             </p>
             <nav
                 aria-label="Table of contents"
-                class="toc mt-3"
+                class="toc mt-3 [&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-primary-600"
                 data-toc
             >
                 {{ .ToC }}
@@ -265,6 +281,7 @@
         </aside>
         {{ end }}
         </div>
+            </article>
 
         {{ if .ToC }}
         <script>
@@ -317,12 +334,13 @@
             <ul class="mt-4 grid gap-x-10 gap-y-8 md:grid-cols-3">
                 {{ range .Related }}{{ if and (ne .Slug $prev) (ne .Slug $next) }}
                 <li class="group relative">
+                    <article>
                     <h3
                         class="font-header text-lg font-semibold leading-snug tracking-wide text-primary-900 transition-colors group-hover:text-primary-600"
                     >
                         <a
                             href="{{ .Slug }}"
-                            class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600"
+                            class="after:absolute after:inset-0 after:content-[''] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600"
                             >{{ .Title }}</a
                         >
                     </h3>
@@ -332,8 +350,9 @@
                         {{ .Summary }}
                     </p>
                     <p class="mt-2 font-content text-xs text-slate-500">
-                        {{ formatDate "Jan 2, 2006" .PublishedAt }}
+                        <time datetime="{{ isoDate .PublishedAt }}">{{ formatDate "Jan 2, 2006" .PublishedAt }}</time>
                     </p>
+                    </article>
                 </li>
                 {{ end }}{{ end }}
             </ul>
@@ -345,7 +364,7 @@
                 class="mt-10 grid gap-6 font-content sm:grid-cols-2"
             >
                 {{ with .Prev }}
-                <a href="{{ .Slug }}" class="group">
+                <a href="{{ .Slug }}" class="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600">
                     <span class="text-xs text-slate-500">&larr; Older</span>
                     <span
                         class="mt-1 block font-header font-semibold leading-snug text-primary-900 transition-colors group-hover:text-primary-600"
@@ -354,7 +373,7 @@
                 </a>
                 {{ else }}<span aria-hidden="true"></span>{{ end }}
                 {{ with .Next }}
-                <a href="{{ .Slug }}" class="group sm:text-right">
+                <a href="{{ .Slug }}" class="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600 sm:text-right">
                     <span class="text-xs text-slate-500">Newer &rarr;</span>
                     <span
                         class="mt-1 block font-header font-semibold leading-snug text-primary-900 transition-colors group-hover:text-primary-600"
@@ -366,6 +385,7 @@
             {{ end }}
         </section>
         {{ end }}
+        </main>
 
         <footer class="contained mt-20 mb-10">
             <p class="mt-8 font-content text-sm text-slate-600">
