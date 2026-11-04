@@ -96,7 +96,7 @@
                 {{.Summary}}
             </p>
             <p
-                class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-content text-xs text-slate-500"
+                class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-content text-xs text-slate-600"
             >
                 <span>
                 <time
@@ -122,8 +122,8 @@
                     class="hidden text-slate-300 sm:inline"
                     >&middot;</span
                 >
-            <div class="basis-full sm:basis-auto">
-                <span id="tags-label" class="not-sr-only">Filed under</span>
+            <div class="basis-full sm:basis-auto inline-block text-xs text-slate-600 font-content">
+                <span id="tags-label" aria-hidden="true">Filed under</span>
                 <ul class="inline-flex flex-wrap items-center" aria-labelledby="tags-label">
                     {{ range $i, $t := .Tags }}
                     <li class="inline-flex items-center">
