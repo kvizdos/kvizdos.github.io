@@ -16,7 +16,7 @@
 
         <meta
             name="description"
-            content="Talks by Kenton Vizdos on the economics of academic integrity, including the MCTA 2026 keynote and USDLA 2026 session The Integrity Illusion."
+            content="Talks by Kenton Vizdos on the economics of academic integrity, including the MCTA 2026 keynote and USDLA 2026 session The Integrity Illusion, plus developer talks on Ansible and Chrome's Email Verification Protocol."
         />
         <meta
             property="og:title"
@@ -101,10 +101,11 @@
                     >
                         I talk with educators, testing professionals, and
                         distance-learning leaders about the economics behind
-                        academic integrity.
+                        academic integrity, and with Richmond's developer
+                        communities about the engineering behind the work.
                     </p>
                     <p class="mt-5 font-content leading-7 text-slate-700">
-                        My talks come out of Academic Threat Intelligence, the
+                        My integrity talks come out of Academic Threat Intelligence, the
                         applied research Michael Vizdos and I lead at
                         <a
                             href="https://edvizion.com/"
@@ -118,17 +119,18 @@
             </section>
 
             <section
-                aria-labelledby="talk-heading"
+                aria-labelledby="talks-heading"
                 class="grid gap-x-8 gap-y-2 sm:grid-cols-[6rem_minmax(0,1fr)]"
             >
                 <h2
+                    id="talks-heading"
                     class="font-content text-sm font-normal text-slate-400 sm:pt-0.5"
                 >
-                    Talk
+                    Talks
                 </h2>
+                <div class="space-y-12">
                 <article class="max-w-[44rem]">
                     <h3
-                        id="talk-heading"
                         class="font-header text-2xl font-semibold leading-snug text-primary-900"
                     >
                         The Integrity Illusion
@@ -185,6 +187,75 @@
                         actually do about it?
                     </blockquote>
                 </article>
+
+                <article class="max-w-[44rem]">
+                    <h3
+                        class="font-header text-2xl font-semibold leading-snug text-primary-900"
+                    >
+                        Ansible
+                        <span
+                            class="mt-1 block text-lg font-normal italic text-primary-600"
+                        >
+                            Automating Our Way Out of Poor Life Choices
+                        </span>
+                    </h3>
+
+                    <p class="mt-3 font-content text-sm text-slate-600">
+                        Full-length talk &middot; Richmond VA Linux Users Group
+                    </p>
+
+                    <div
+                        class="mt-5 space-y-4 font-content leading-7 text-slate-700"
+                    >
+                        <p>
+                            You SSH into a server, run a few commands, realize
+                            you forgot a step, and then remember you have to do
+                            the exact same thing on five more servers. This talk
+                            introduces Ansible: what it actually does, how
+                            playbooks work, and why YAML might become your new
+                            best friend (or worst enemy). Then comes Semaphore
+                            UI, because apparently even the automation needs
+                            automation.
+                        </p>
+                        <p>
+                            Along the way are war stories about what happens
+                            when automation meets reality, and why "it worked on
+                            my machine" isn't a deployment strategy. Whether
+                            it's a homelab, a handful of Linux servers, or
+                            production that cannot go down on a Friday, the goal
+                            is the same: make your servers do the boring stuff
+                            for you.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="max-w-[44rem]">
+                    <h3
+                        class="font-header text-2xl font-semibold leading-snug text-primary-900"
+                    >
+                        You've Got (No) Mail
+                        <span
+                            class="mt-1 block text-lg font-normal italic text-primary-600"
+                        >
+                            The Email Verification Protocol
+                        </span>
+                    </h3>
+
+                    <p class="mt-3 font-content text-sm text-slate-600">
+                        Lightning talk &middot; RVA Software Development User Group
+                    </p>
+
+                    <div
+                        class="mt-5 space-y-4 font-content leading-7 text-slate-700"
+                    >
+                        <p>
+                            A quick look at Chrome's new Email Verification
+                            Protocol (EVP): how it works behind the scenes, and
+                            how it could simplify UX.
+                        </p>
+                    </div>
+                </article>
+                </div>
             </section>
 
             <section
@@ -200,6 +271,34 @@
                 <dl
                     class="grid max-w-[44rem] gap-x-6 gap-y-4 font-content sm:grid-cols-[7rem_minmax(0,1fr)]"
                 >
+                    <dt class="text-sm text-slate-500">
+                        <time datetime="2026-12-12">December 2026</time>
+                    </dt>
+                    <dd
+                        class="-mt-3 font-header font-semibold text-primary-900 sm:mt-0"
+                    >
+                        Richmond VA Linux Users Group
+                        <span
+                            class="ml-1 font-content text-xs font-normal text-slate-500"
+                            >RVALUG</span
+                        >
+                    </dd>
+                    <dt class="text-sm text-slate-500">
+                        <time datetime="2026-11-18">November 2026</time>
+                    </dt>
+                    <dd
+                        class="-mt-3 font-header font-semibold text-primary-900 sm:mt-0"
+                    >
+                        RVA Software Development User Group
+                        <span
+                            class="ml-1 font-content text-xs font-normal text-slate-500"
+                            >RVASDUG</span
+                        >
+                        <span
+                            class="ml-2 font-content text-xs font-medium text-primary-600"
+                            >Lightning talk</span
+                        >
+                    </dd>
                     <dt class="text-sm text-slate-500">
                         <time datetime="2026-10">October 2026</time>
                     </dt>
@@ -244,8 +343,9 @@
                 <div class="max-w-[44rem]">
                     <p class="font-content leading-7 text-slate-700">
                         Planning a conference, PD day, or leadership session on
-                        academic integrity? I'm happy to talk about a keynote,
-                        breakout, or workshop.
+                        academic integrity, or a meetup looking for a speaker?
+                        I'm happy to talk about a keynote, breakout, workshop,
+                        or lightning talk.
                     </p>
                     <a
                         href="https://cal.com/kenton"

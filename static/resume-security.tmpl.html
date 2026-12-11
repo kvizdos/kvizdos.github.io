@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ template "head-base" . }}
+        <link rel="canonical" href="{{ .URL }}" />
+        <!-- Role-specific variant of /resume; shared by direct link only. -->
+        <meta name="robots" content="noindex" />
+
+        <!-- Also used as the default PDF file name when saving. -->
+        <title>Kenton Vizdos - Resume</title>
+
+        <meta
+            name="description"
+            content="Resume for Kenton Vizdos, a software engineer in Richmond, Virginia focused on security automation and operational tooling."
+        />
+        <meta property="og:title" content="Kenton Vizdos - Resume" />
+        <meta
+            property="og:description"
+            content="Software engineer turning manual operational work into automated systems with built-in security controls."
+        />
+        <meta property="og:type" content="profile" />
+        <meta property="og:url" content="{{ .URL }}" />
+        <meta
+            property="og:image"
+            content="{{ absURL "/assets/about/og.png" }}"
+        />
+
+        <style>
+            @media print {
+                /* Zero page margin stops browsers printing their own
+                   date/title/URL headers; the margin moves to body padding. */
+                @page {
+                    size: letter;
+                    margin: 0;
+                }
+
+                /* Tailwind sizes are rem-based, so this scales the whole
+                   resume to print proportions in one place. */
+                html {
+                    font-size: 11px;
+                }
+
+                body {
+                    padding: 0.5in 0.7in;
+                    color: var(--color-slate-900);
+                    /* Repeat the padding on every printed page, not just the
+                       first and last, so page 2 keeps its top margin. */
+                    box-decoration-break: clone;
+                    -webkit-box-decoration-break: clone;
+                }
+
+                section {
+                    break-inside: avoid;
+                }
+
+                .resume-label {
+                    font-family: var(--font-header);
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    color: var(--color-primary-900);
+                    padding-top: 0;
+                }
+
+                .resume-body,
+                .resume-body dd,
+                .resume-body li,
+                .resume-body p {
+                    color: var(--color-slate-800);
+                }
+
+                .resume-meta {
+                    color: var(--color-slate-600);
+                }
+            }
+        </style>
+    </head>
+
+    <body class="bg-white print:bg-white">
+        <header class="contained pt-8 sm:pt-12 print:hidden">
+            {{ template "nav-start" true }}
+            {{ template "crumb-sep" "" }}
+            <li class="min-w-0 truncate text-primary-900" aria-current="page">
+                Resume
+            </li>
+            {{ template "nav-end" "" }}
+        </header>
+
+        <main
+            class="contained mt-14 space-y-12 sm:mt-20 resume-body print:mt-0 print:max-w-none print:space-y-5 print:px-0"
+        >
+            <section aria-labelledby="name-heading">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h1
+                            id="name-heading"
+                            class="font-header text-4xl font-bold leading-tight tracking-wide text-primary-900"
+                        >
+                            Kenton Vizdos
+                        </h1>
+                        <p
+                            class="mt-1 font-header text-xl text-primary-800"
+                        >
+                            Software Engineer &middot; Security Automation,
+                            Infrastructure &amp; Operational Tooling
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="window.print()"
+                        class="inline-flex items-center gap-2 font-content text-sm font-medium text-primary-700 hover:text-primary-500 print:hidden"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="h-5 w-5"
+                        >
+                            <path
+                                d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2"
+                            />
+                            <path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" />
+                            <path
+                                d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z"
+                            />
+                        </svg>
+                        Print / Save as PDF
+                    </button>
+                </div>
+
+                <p
+                    class="resume-meta mt-4 flex flex-wrap gap-x-2 gap-y-1 font-content text-sm text-slate-600"
+                >
+                    <span>Richmond, VA</span>
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a href="https://kv.codes" class="hover:text-primary-700"
+                        >kv.codes</a
+                    >
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a
+                        href="https://www.linkedin.com/in/kentonvizdos/"
+                        class="hover:text-primary-700"
+                        >linkedin.com/in/kentonvizdos</a
+                    >
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a
+                        href="https://github.com/kvizdos"
+                        class="hover:text-primary-700"
+                        >github.com/kvizdos</a
+                    >
+                </p>
+            </section>
+
+            <section
+                aria-labelledby="summary-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="summary-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Summary
+                </h2>
+                <p
+                    class="max-w-[48rem] font-content leading-7 text-slate-800 print:leading-relaxed"
+                >
+                    Engineer who turns manual, rules-driven operational work
+                    into automated systems with built-in controls, so people
+                    only handle the exceptions that need judgment. Architected
+                    and run six production systems in an Arizona charter
+                    school district, including automated records handling, document
+                    verification, and statute-driven attendance reporting with
+                    approval gates. Security work includes access control
+                    design for FERPA-protected student data, phishing analysis,
+                    automated vulnerability scanning, production incident
+                    management with written postmortems, and threat intelligence research on
+                    the gray-market academic fraud ecosystem.
+                </p>
+            </section>
+
+            <section
+                aria-labelledby="experience-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="experience-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Experience
+                </h2>
+                <ol class="max-w-[48rem] space-y-5 font-content">
+                    <li class="break-inside-avoid">
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-x-4"
+                        >
+                            <h3
+                                class="font-header text-xl font-semibold text-primary-900"
+                            >
+                                <a href="https://edvizion.com/" class="hover:text-primary-600">Edvizion</a>
+                                <span class="font-content text-base font-normal text-slate-600"
+                                    >&middot; Co-Founder &amp; Chief Architect</span
+                                >
+                            </h3>
+                            <p class="resume-meta text-sm text-slate-500">
+                                <time datetime="2023">2023</time> &ndash; Present &middot; Remote
+                            </p>
+                        </div>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Architected and currently maintain six production systems for an Arizona charter district in Go and TypeScript on AWS, automating manual enrollment, attendance, and records workflows so internal customer teams only handle exceptions.</li>
+                            <li>Automated student records requests, eliminating peak-season overtime for the first time; staff handled the following peak, the busiest of the year, without late nights.</li>
+                            <li>Deployed Dependency-Track and automated govulncheck ("Go vuln check") scanning for continuous vulnerability auditing and monitoring of production code, alongside automated dependency update pipelines that keep ongoing maintenance simple.</li>
+                            <li>Replaced manual attendance collection with Attendance Logs, processing 64,000+ logs since its October 2023 launch: automatic roster import, weekly guardian approval, and SIS-ready exports, with an approval gate so nothing is reported until approved. Despite declining enrollment, the Attendance Logs system helped double the online school's revenue.</li>
+                            <li>Enhanced and automated enrollment document verification, flagging missing or unreadable records so staff review only the exceptions.</li>
+                            <li>Led production incident response through resolution and wrote postmortems, adding monitoring, alerting, and regression tests to prevent recurrence.</li>
+                            <li>Designed OAuth 2.0 and OpenID Connect authentication with permission-based access controls for FERPA-protected student records.</li>
+                        </ul>
+                    </li>
+                    <li class="break-inside-avoid">
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-x-4"
+                        >
+                            <h3
+                                class="font-header text-lg font-semibold text-primary-900"
+                            >
+                                SingleStone
+                                <span class="font-content text-base font-normal text-slate-600"
+                                    >&middot; Returning Intern, 3 Terms</span
+                                >
+                            </h3>
+                            <p class="resume-meta text-sm text-slate-500">
+                                <time datetime="2018">2018</time> &ndash; <time datetime="2021">2021</time>
+                            </p>
+                        </div>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li><span class="font-medium text-slate-900">Full Stack Engineer Intern</span> (2020&ndash;2021): built a serverless AWS recruitment platform in Python, with PyTest and Cypress test automation.</li>
+                            <li><span class="font-medium text-slate-900">Application Development Intern</span> (2019): built an automated chat notification announcing new sales.</li>
+                            <li><span class="font-medium text-slate-900">Web Developer Intern</span>, Reverb (now SingleStone) (2018): implemented Angular frontends with a designer.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section
+                aria-labelledby="skills-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="skills-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Skills
+                </h2>
+                <dl
+                    class="grid max-w-[48rem] gap-x-6 gap-y-1 font-content leading-7 sm:grid-cols-[7.5rem_minmax(0,1fr)] print:grid-cols-[7.5rem_minmax(0,1fr)] print:leading-relaxed"
+                >
+                    <dt class="font-medium text-primary-900">Automation</dt>
+                    <dd class="text-slate-800">Go, Python, TypeScript, Ansible, SQL, REST APIs, webhooks, event-driven systems, workflow automation, CI/CD</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Security</dt>
+                    <dd class="text-slate-800">OAuth 2.0, OpenID Connect, JWT, AWS IAM, access control design, identity matching, phishing analysis, Dependency-Track, govulncheck, automated dependency updates</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Monitoring</dt>
+                    <dd class="text-slate-800">OpenTelemetry, Sentry, Prometheus, Grafana, structured logging, alerting, root cause analysis, postmortems</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Compliance</dt>
+                    <dd class="text-slate-800">FERPA, state attendance reporting (A.R.S. 15-808), enrollment birth certificate and school records verification (A.R.S. 15-828)</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Cloud &amp; infra</dt>
+                    <dd class="text-slate-800">AWS (Lambda, Fargate, API Gateway, SQS, EventBridge), Terraform, Docker</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Data</dt>
+                    <dd class="text-slate-800">PostgreSQL, MongoDB, DynamoDB, Cloudflare D1, SIS/LMS rostering, LTI 1.3</dd>
+                </dl>
+            </section>
+
+            <section
+                aria-labelledby="research-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="research-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Threat Research
+                </h2>
+                <div class="max-w-[48rem] font-content">
+                    <h3
+                        class="font-header text-lg font-semibold text-primary-900"
+                    >
+                        Academic Threat Intelligence: The Integrity Illusion
+                    </h3>
+                    <p class="mt-1 leading-7 text-slate-800 print:leading-relaxed">
+                        Co-lead an applied research initiative mapping the
+                        actors, commercial incentives, and institutional risks
+                        behind the gray-market academic fraud ecosystem in
+                        K&ndash;12 and higher-ed distance learning. Co-presented findings at:
+                    </p>
+
+                    <ul class="max-w-[48rem] list-disc space-y-0.5 pl-5 font-content leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                        <li>
+                            <span class="font-medium text-primary-900"
+                                >Keynote</span
+                            >, Maryland College Testing Association (MCTA)
+                            &middot; October 2026
+                        </li>
+                        <li>
+                            <strong class="font-medium text-primary-900">3 Sessions</strong>, United States Distance Learning Association (USDLA)
+                            &middot; June 2026
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section
+                aria-labelledby="continuing-ed-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="continuing-ed-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Professional Development
+                </h2>
+                <div class="max-w-[48rem] font-content">
+                    <ul class="space-y-1 leading-7 print:leading-relaxed">
+                        <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+                            <span class="font-medium text-primary-900"
+                                >DEF CON
+                                <span class="font-normal text-slate-600">&middot; Las Vegas security conference</span></span
+                            >
+                            <span class="resume-meta text-sm text-slate-500"
+                                ><time datetime="2025">2025</time>, <time datetime="2026">2026</time></span
+                            >
+                        </li>
+                        <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+                            <span class="font-medium text-primary-900"
+                                >RVAsec
+                                <span class="font-normal text-slate-600">&middot; Richmond security conference</span></span
+                            >
+                            <span class="resume-meta text-sm text-slate-500"
+                                ><time datetime="2023">2023</time> &ndash; <time datetime="2026">2026</time></span
+                            >
+                        </li>
+                        <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+                            <span class="font-medium text-primary-900"
+                                >InnoVAte
+                                <span class="font-normal text-slate-600">&middot; Agile Richmond Conference</span></span
+                            >
+                            <span class="resume-meta text-sm text-slate-500"
+                                ><time datetime="2015">2015</time> &ndash; <time datetime="2025">2025</time></span
+                            >
+                        </li>
+                        <li class="text-slate-800">
+                            <span class="font-medium text-primary-900">Certified Scrum Developer&reg;</span> (2025),
+                            <span class="font-medium text-primary-900">Product Owner&reg;</span> (2018),
+                            <span class="font-medium text-primary-900">ScrumMaster&reg;</span> (2017)
+                            <span class="resume-meta text-slate-500">&middot; Scrum Alliance</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section
+                aria-labelledby="writing-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="writing-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Writing
+                </h2>
+                <ul class="max-w-[48rem] list-disc space-y-0.5 pl-5 font-content leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                    <li><a href="/post/phishing-in-the-wild" class="font-medium text-primary-900 hover:text-primary-600">A Perfectly Timed Phish: Inside a School-Targeted PDF Attack</a>: analysis of a targeted phishing campaign against schools using encrypted PDFs, DocSend links, and timed delivery.</li>
+                    <li><a href="/post/authentication-vs-authorization" class="font-medium text-primary-900 hover:text-primary-600">Authentication vs. Authorization</a>: why most access-control bugs come from authorization, not authentication.</li>
+                    <li><a href="/post/snippet-01-govulncheck" class="font-medium text-primary-900 hover:text-primary-600">Getting the Output of govulncheck</a>: pulling Go vulnerability scan results into applications for automated reporting.</li>
+                    <li><a href="/post/bottlenecked-by-my-ssd-not-my-code-searching-roughly-3m-json-records-in-130ms" class="font-medium text-primary-900 hover:text-primary-600">Searching ~3M JSON Records in 130ms</a>: a raw-bytes JSON scanner in Go, more than 200x faster than jq.</li>
+                    <li><a href="/post/achieving-91-percent-faster-docker-builds-using-stages-and-layer-caching" class="font-medium text-primary-900 hover:text-primary-600">91% Faster Docker Builds</a>: cut CI build times from 9 minutes to 45 seconds with multi-stage builds and layer caching.</li>
+                </ul>
+            </section>
+
+            <section
+                aria-labelledby="recognition-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="recognition-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Recognition
+                </h2>
+                <ul class="max-w-[48rem] space-y-1 font-content leading-7 print:leading-relaxed">
+                    <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span class="font-medium text-primary-900"
+                            >ScrumRVA
+                            <span class="font-normal text-slate-600">&middot; Co-Organizer</span></span
+                        >
+                        <span class="resume-meta text-sm text-slate-500"
+                            ><time datetime="2017">2017</time> &ndash; Present</span
+                        >
+                    </li>
+                    <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span class="font-medium text-primary-900"
+                            >RVATech Next-Gen Award
+                            <span class="font-normal text-slate-600">&middot; RVATech</span></span
+                        >
+                        <time datetime="2020-10" class="resume-meta text-sm text-slate-500">2020</time>
+                    </li>
+                    <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span class="font-medium text-primary-900"
+                            >SpiderHacks: Best Financial Hack (Capital One&ndash;sponsored, 2019), 1st Place (2018)
+                            <span class="font-normal text-slate-600">&middot; ACM @ University of Richmond</span></span
+                        >
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="contained mt-20 mb-10 print:hidden">
+            <p class="font-content text-sm text-slate-600">
+                &copy; Kenton Vizdos &middot;
+                <a href="/about" class="text-primary-700 hover:text-primary-500"
+                    >More about me &rarr;</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

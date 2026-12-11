@@ -4,6 +4,12 @@
         {{ template "head" . }}
         <meta property="og:image:secure_url" content="{{ .OGImageURL }}" />
 
+        <link rel="stylesheet" href="/assets/steps.css" />
+        <script src="/assets/steps.js"></script>
+
+        <link rel="stylesheet" href="/assets/steps-custom.css" />
+
+
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -411,5 +417,27 @@
                 >.
             </p>
         </footer>
+
+
+        <script>
+
+        document.querySelectorAll(".gm-steps").forEach((viewer) => {
+            const logs = viewer.querySelector(".gm-steps__logs");
+            if (!logs) return;
+
+            // When a step changes, show the newest accumulated entries.
+            viewer.addEventListener("gm-steps:change", () => {
+                requestAnimationFrame(() => {
+                    logs.scrollTop = logs.scrollHeight;
+                });
+            });
+
+            // Also handle initialization if the viewer was already enhanced.
+            if (viewer.dataset.enhanced === "true") {
+                logs.scrollTop = logs.scrollHeight;
+            }
+        });
+
+        </script>
     </body>
 </html>

@@ -97,3 +97,6 @@ clean-originals:
 
 tailwind:
     npx @tailwindcss/cli -i ./input.css -o ./assets/style.css --watch
+
+dev:
+    go run ./cmd/blog --serve --port 1818
