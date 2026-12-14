@@ -173,6 +173,12 @@
                         >github.com/kvizdos</a
                     >
                 </p>
+                <p class="resume-meta mt-1 font-content text-sm text-slate-600">
+                    Certified Scrum Developer&reg; (2025), Product Owner&reg; (2018),
+                    ScrumMaster&reg; (2017)
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    Scrum Alliance
+                </p>
             </section>
 
 
@@ -231,6 +237,20 @@
                         </div>
 
                         <h4 class="mt-2 font-medium text-primary-900">
+                            Infrastructure automation &amp; AI
+                        </h4>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Built Edvizion Brain, an internal Go Model Context Protocol (MCP) server that gives AI agents read-only diagnostic context across production systems: Sentry errors with stack traces and breadcrumbs, CloudWatch Logs Insights searches, and enrollment records from the student information system with known failure modes and remediation steps encoded as severity-ranked callouts.</li>
+                            <li>Designed a validated service catalog that maps human-readable application names to GitHub repositories, Sentry projects, and regional CloudWatch log groups, enabling agents to correlate diagnostic information across production systems.</li>
+                            <li>Protect sensitive data and bound agent access in Edvizion Brain: tools are read-only and allowlisted to configured projects; user tags, URL query strings, applicant names, and email addresses are removed before data reaches the model; and log searches are capped by time range, result count, and query time, with model input escaped so it cannot change query structure.</li>
+                            <li>Test Edvizion Brain with unit tests against fake Sentry and CloudWatch APIs, and use MCP Inspector to exercise tools directly without a model. Agents can also propose new callouts and log missing diagnostic tools during investigations, which engineers review and turn into new checks & tools.</li>
+                            <li>Use AI coding agents to accelerate application and Terraform development across production AWS infrastructure through structured implementation plans, acceptance criteria, and automated testing, with engineering review of every generated change before it is applied.</li>
+                            <li>Created agent skills that give coding agents context on our internal libraries and conventions, supporting agent-assisted development across the stack.</li>
+                            <li>Automated continuous vulnerability auditing and dependency maintenance using Dependency-Track, govulncheck, and Renovate, with reusable CI/CD workflows.</li>
+                            <li>Wrote OPA/Rego policy-as-code, validated with Conftest, that enforces workload guardrails such as resource limits, health checks, and restricted host access.</li>
+                        </ul>
+
+                        <h4 class="mt-3 font-medium text-primary-900">
                             Production infrastructure &amp; reliability
                         </h4>
                         <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
@@ -238,28 +258,11 @@
                             <li>Serve as the primary technical escalation point for six production systems, owning alert triage, severity assessment, incident investigation, remediation, stakeholder communication, and blameless postmortems, with five written postmortems shared with stakeholders since 2024.</li>
                             <li>Provisioned the complete AWS infrastructure for five production applications using Terraform, including ECS/Fargate, networking, IAM, Lambda, messaging, load balancing, DNS, and monitoring.</li>
                             <li>Standardized zero-downtime rolling deployments across every ECS/Fargate application in Terraform: redundant tasks across two Availability Zones, 100% minimum healthy capacity during releases, load balancer health checks with a startup grace period, and the ECS deployment circuit breaker to automatically roll back failed releases.</li>
-                            <li>Established production observability with OpenTelemetry, Prometheus, Grafana, Sentry, and CloudWatch, monitoring resource utilization, dependency health, execution latency, synchronization freshness, and asynchronous workloads.</li>
-                            <li>Turned failure signatures into alerts, such as a CloudWatch log metric filter that alerts through SNS whenever the Go HTTP server recovers from a panic.</li>
-                            <li>Run the Grafana stack for the attendance platform, which has processed 64,000+ attendance logs since October 2023, supporting reporting tied to approximately $10M in state funding over that period, using Prometheus for metrics, with alert routing and paging through Grafana IRM.</li>
-                            <li>Manage the Linux VMs on Amazon Lightsail behind the attendance platform, running services on Docker Swarm with host configuration automated through Ansible.</li>
+                            <li>Established production observability with OpenTelemetry, Prometheus, Grafana, Sentry, and CloudWatch across resource utilization, dependency health, latency, sync freshness, and async workloads, turning failure signatures such as Go HTTP server panics into CloudWatch alarms.</li>
+                            <li>Operate Prometheus monitoring, Grafana dashboards, and Grafana IRM paging for an attendance platform that has processed 64,000+ logs since October 2023.</li>
+                            <li>Manage the Linux VMs on Amazon Lightsail behind the attendance platform, running services on Docker Swarm, with host configuration and operating system patching automated through Ansible playbooks run from Semaphore UI.</li>
                             <li>Resolved sustained production memory growth before exhaustion by analyzing historical metrics, restoring operational headroom, and comparing Go heap profiles collected one week apart to isolate a channel-related resource leak.</li>
                             <li>Designed resilient event-driven workflows with dead-letter queues, idempotent replay, and recovery mechanisms to preserve data integrity during processing failures.</li>
-                        </ul>
-
-                        <h4 class="mt-3 font-medium text-primary-900">
-                            Infrastructure automation &amp; AI
-                        </h4>
-                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
-                            <li>Built Edvizion Brain, an internal Go Model Context Protocol (MCP) server that gives AI agents read-only diagnostic context across production systems: Sentry errors with stack traces and breadcrumbs, CloudWatch Logs Insights searches, and enrollment records from the student information system with known failure modes and remediation steps encoded as severity-ranked callouts.</li>
-                            <li>Designed a validated service catalog that maps human-readable application names to GitHub repositories, Sentry projects, and regional CloudWatch log groups, enabling agents to correlate diagnostic information across production systems.</li>
-                            <li>Protect sensitive data and bound agent access in Edvizion Brain: tools are read-only and allowlisted to configured projects; user tags, URL query strings, applicant names, and email addresses are removed before data reaches the model; and log searches are capped by time range, result count, and query time, with model input escaped so it cannot change query structure.</li>
-                            <li>Evaluated Edvizion Brain with a blind test against a resolved production incident: without source code access, it reached the root cause I had manually confirmed, correctly ruled out a healthy upstream dependency, and recommended follow-up fixes.</li>
-                            <li>Test Edvizion Brain with unit tests against fake Sentry and CloudWatch APIs, and use MCP Inspector to exercise tools directly without a model. Agents can also propose new callouts and log missing diagnostic tools during investigations, which engineers review and turn into new checks & tools.</li>
-                            <li>Use AI coding agents to accelerate application and Terraform development across production AWS infrastructure through structured implementation plans, acceptance criteria, and automated testing, with engineering review of every generated change before it is applied.</li>
-                            <li>Created agent skills that give coding agents context on our internal libraries and conventions, supporting agent-assisted development across the stack.</li>
-                            <li>Automated continuous vulnerability auditing and dependency maintenance using Dependency-Track, govulncheck, and Renovate, with reusable CI/CD workflows.</li>
-                            <li>Automated student records processing, eliminating peak-season overtime for the first time and letting staff focus on exceptions requiring human judgment.</li>
-                            <li>Wrote OPA/Rego policy-as-code for HashiCorp Nomad job specifications, validated with Conftest: every job must declare datacenters, every task must set CPU and memory limits, every service must define a health check (exempting upstream-only Consul Connect sidecars), and host volume mounts are blocked.</li>
                         </ul>
                     </li>
                     <li class="break-inside-avoid">
@@ -287,34 +290,6 @@
             </section>
 
             <section
-                aria-labelledby="skills-heading"
-                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
-            >
-                <h2
-                    id="skills-heading"
-                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
-                >
-                    Skills
-                </h2>
-                <dl
-                    class="grid max-w-[48rem] gap-x-6 gap-y-1 font-content leading-7 sm:grid-cols-[7.5rem_minmax(0,1fr)] print:grid-cols-[7.5rem_minmax(0,1fr)] print:leading-relaxed"
-                >
-                    <dt class="font-medium text-primary-900">Cloud &amp; infra</dt>
-                    <dd class="text-slate-800">AWS (ECS, Fargate, Lambda, CloudWatch, SQS, EventBridge, IAM, VPC, API Gateway, ALB, Lightsail), Linux server administration, Docker, Docker Swarm, Nomad, Proxmox (homelab)</dd>
-                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">IaC &amp; automation</dt>
-                    <dd class="text-slate-800">Terraform, Ansible, GitHub Actions, Git, OPA, Rego, Conftest, Renovate, CI/CD, automated testing, rolling deployments, automated rollback</dd>
-                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Reliability</dt>
-                    <dd class="text-slate-800">OpenTelemetry, Prometheus, Grafana, Grafana IRM paging, CloudWatch and Logs Insights, Sentry, distributed tracing, structured logging, Go profiling, alerting, incident response, root cause analysis, postmortems, event replay</dd>
-                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Agentic AI</dt>
-                    <dd class="text-slate-800">Model Context Protocol (MCP) server development in Go, MCP Inspector, Claude Code, agent skills, AI-assisted infrastructure development, structured agent delegation, diagnostic tooling, human review</dd>
-                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Languages &amp; data</dt>
-                    <dd class="text-slate-800">Go, Python, TypeScript, Bash, SQL, PostgreSQL, MongoDB, DynamoDB, Redis</dd>
-                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Security</dt>
-                    <dd class="text-slate-800">Dependency-Track, govulncheck, SBOM analysis, OAuth 2.0, OpenID Connect, JWT, access control design</dd>
-                </dl>
-            </section>
-
-            <section
                 aria-labelledby="outcomes-heading"
                 class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
             >
@@ -331,25 +306,13 @@
                             <time datetime="2026-11" class="resume-meta text-sm text-slate-500">November 2026</time>
                         </div>
                         <p class="leading-7 text-slate-800 print:leading-relaxed">
-                            A dependency-update deployment activated a dormant bug in
-                            a shared library: a prematurely cancelled Go context
-                            aborted payment-processing Lambda runs during
-                            initialization, before they reached a healthy
-                            upstream service. All three affected payments fell
-                            back to an existing manual follow-up workflow, and
-                            none were lost. Identified the root cause and
-                            deployed a fix the same afternoon, then replayed the
-                            dead-letter queue the next morning; idempotent
-                            processing recognized payments staff had already
-                            handled, so no enrollment extensions were duplicated.
-                            Closed the detection gap that had left the failure
-                            to be reported by a user: replaced
-                            <code>log.Fatalf</code> calls that bypassed panic
-                            recovery, restored and verified Sentry reporting, and
-                            added tested CloudWatch alarms for Lambda errors,
-                            memory utilization, and DLQ accumulation. Later used
-                            the incident as a blind test for Edvizion Brain,
-                            which reached the same root cause.
+                            A dependency update activated a dormant Go context bug
+                            in a shared library, aborting payment Lambdas during
+                            initialization. Fixed it the same afternoon and
+                            replayed the dead-letter queue idempotently, with no
+                            lost or duplicated payments. Closed the detection gap
+                            by restoring Sentry reporting and adding tested
+                            CloudWatch alarms. In a blind follow-up test, Edvizion Brain independently reached the same root cause.
                         </p>
                     </li>
                     <li>
@@ -358,18 +321,14 @@
                             <time datetime="2026-02" class="resume-meta text-sm text-slate-500">February 2026</time>
                         </div>
                         <p class="leading-7 text-slate-800 print:leading-relaxed">
-                            Mitigated an upstream query regression from roughly
-                            two-second responses to 30-second timeouts. Escalated
-                            about two hours before weekly attendance was due,
-                            after a manual verification pull failed, opened an
-                            incident bridge, and deployed a risk-controlled workaround
-                            about 80 minutes after escalation, so attendance was
-                            delivered accurately and on schedule with no user
-                            impact or data loss. Added a 20-second latency
-                            warning, an enforced 30-second timeout, and separate
-                            alerts for timeouts, known upstream errors, and
-                            unexpected data, so transient failures are no longer
-                            grouped with persistent ones.
+                            With weekly attendance due in two hours, escalated an
+                            upstream query regression (2-second responses to
+                            30-second timeouts), opened an incident bridge, and
+                            shipped a risk-controlled workaround in about 80
+                            minutes; attendance went out accurately and on
+                            schedule with no user impact. Added latency warnings
+                            and separate alerts for timeouts, upstream errors,
+                            and unexpected data.
                         </p>
                     </li>
                     <li>
@@ -378,20 +337,12 @@
                             <time datetime="2024-09" class="resume-meta text-sm text-slate-500">September 2024</time>
                         </div>
                         <p class="leading-7 text-slate-800 print:leading-relaxed">
-                            A vendor's student information system silently began
-                            rejecting external database connections, making the
-                            enrollment platform unusable for staff and applicants
-                            during a two-hour outage. The integration service
-                            still reported healthy because failed connections
-                            were mishandled, so a guardian's report surfaced the
-                            problem before alerts did. Confirmed the upstream
-                            cause with district IT, since the vendor had not
-                            notified customers, and redirected all users to a
-                            status page until service recovered. Closed the
-                            55-minute detection gap with three new alerts
-                            designed to fire within five minutes: zero records
-                            pulled, lost database connection, and failed initial
-                            connection.
+                            A vendor database silently rejected connections for two
+                            hours while our integration still reported healthy.
+                            Confirmed the cause with district IT, redirected users
+                            to a status page, and closed the 55-minute detection
+                            gap with three alerts designed to fire within five
+                            minutes.
                         </p>
                     </li>
                 </ul>
@@ -441,58 +392,29 @@
             </section>
 
             <section
-                aria-labelledby="writing-heading"
+                aria-labelledby="skills-heading"
                 class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
             >
                 <h2
-                    id="writing-heading"
+                    id="skills-heading"
                     class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
                 >
-                    Writing
+                    Skills
                 </h2>
-                <ul class="max-w-[48rem] list-disc space-y-0.5 pl-5 font-content leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
-                    <li><a href="/post/achieving-91-percent-faster-docker-builds-using-stages-and-layer-caching" class="font-medium text-primary-900 hover:text-primary-600">91% Faster Docker Builds</a>: cut CI build times from 9 minutes to 45 seconds with multi-stage builds and layer caching.</li>
-                    <li><a href="/post/snippet-01-govulncheck" class="font-medium text-primary-900 hover:text-primary-600">Getting the Output of govulncheck</a>: pulling Go vulnerability scan results into applications for automated reporting.</li>
-                    <li><a href="/post/bottlenecked-by-my-ssd-not-my-code-searching-roughly-3m-json-records-in-130ms" class="font-medium text-primary-900 hover:text-primary-600">Searching ~3M JSON Records in 130ms</a>: a raw-bytes JSON scanner in Go, more than 200x faster than jq.</li>
-                    <li><a href="/post/authentication-vs-authorization" class="font-medium text-primary-900 hover:text-primary-600">Authentication vs. Authorization</a>: why most access-control bugs come from authorization, not authentication.</li>
-                    <li><a href="/post/phishing-in-the-wild" class="font-medium text-primary-900 hover:text-primary-600">A Perfectly Timed Phish</a>: analysis of a targeted phishing campaign against schools.</li>
-                </ul>
-            </section>
-
-            <section
-                aria-labelledby="recognition-heading"
-                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
-            >
-                <h2
-                    id="recognition-heading"
-                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                <dl
+                    class="grid max-w-[48rem] gap-x-6 gap-y-1 font-content leading-7 sm:grid-cols-[7.5rem_minmax(0,1fr)] print:grid-cols-[7.5rem_minmax(0,1fr)] print:leading-relaxed"
                 >
-                    Community &amp; Recognition
-                </h2>
-                <ul class="max-w-[48rem] space-y-1 font-content leading-7 print:leading-relaxed">
-                    <li class="flex flex-wrap items-baseline justify-between gap-x-4">
-                        <span class="font-medium text-primary-900"
-                            >ScrumRVA
-                            <span class="font-normal text-slate-600">&middot; Co-Organizer</span></span
-                        >
-                        <span class="resume-meta text-sm text-slate-500"
-                            ><time datetime="2017">2017</time> &ndash; Present</span
-                        >
-                    </li>
-                    <li class="text-slate-800">
-                        <span class="font-medium text-primary-900">Certified Scrum Developer&reg;</span> (2025),
-                        <span class="font-medium text-primary-900">Product Owner&reg;</span> (2018),
-                        <span class="font-medium text-primary-900">ScrumMaster&reg;</span> (2017)
-                        <span class="resume-meta text-slate-500">&middot; Scrum Alliance</span>
-                    </li>
-                    <li class="text-slate-800">
-                        <span class="font-medium text-primary-900">RVATech Next-Gen Award</span> (<time datetime="2020-10">2020</time>);
-                        <span class="font-medium text-primary-900">SpiderHacks</span> Best Financial Hack (2019), 1st Place (2018)
-                        <span class="resume-meta text-slate-500">&middot; ACM @ University of Richmond</span>
-                    </li>
-                </ul>
+                    <dt class="font-medium text-primary-900">Cloud &amp; Linux</dt>
+                    <dd class="text-slate-800">AWS (ECS/Fargate, Lambda, CloudWatch, SQS, IAM, VPC, ALB, Lightsail), Linux, Docker, Docker Swarm, Nomad</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">IaC &amp; automation</dt>
+                    <dd class="text-slate-800">Terraform, Ansible, Semaphore UI, Git, GitHub Actions, CI/CD, OPA/Rego, Go, Python, Bash</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Observability</dt>
+                    <dd class="text-slate-800">Prometheus, Grafana, Grafana IRM, CloudWatch, Sentry, OpenTelemetry, alerting, incident response, postmortems</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Agentic AI</dt>
+                    <dd class="text-slate-800">MCP servers, Claude Code, agent skills, AI-assisted troubleshooting and IaC, review of AI-generated changes</dd>
+                </dl>
             </section>
-</main>
+        </main>
 
         <footer class="contained mt-20 mb-10 print:hidden">
             <p class="font-content text-sm text-slate-600">
