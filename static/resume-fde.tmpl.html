@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ template "head-base" . }}
+        <link rel="canonical" href="{{ .URL }}" />
+        <!-- Role-specific variant of /resume; shared by direct link only. -->
+        <meta name="robots" content="noindex" />
+
+        <!-- Also used as the default PDF file name when saving. -->
+        <title>Kenton Vizdos - Resume</title>
+
+        <meta
+            name="description"
+            content="Resume for Kenton Vizdos, a forward-deployed software engineer in Richmond, Virginia who embeds with business teams and ships production software in Go, TypeScript, and AWS."
+        />
+        <meta property="og:title" content="Kenton Vizdos - Resume" />
+        <meta
+            property="og:description"
+            content="Forward-deployed engineer embedded with attendance, enrollment, marketing, and leadership teams at Blueprint Education, shipping production software every two weeks."
+        />
+        <meta property="og:type" content="profile" />
+        <meta property="og:url" content="{{ .URL }}" />
+        <meta
+            property="og:image"
+            content="{{ absURL "/assets/about/og.png" }}"
+        />
+
+        <style>
+            @media print {
+                /* Zero page margin stops browsers printing their own
+                   date/title/URL headers; the margin moves to body padding. */
+                @page {
+                    size: letter;
+                    margin: 0;
+                }
+
+                /* Tailwind sizes are rem-based, so this scales the whole
+                   resume to print proportions in one place. */
+                html {
+                    font-size: 11px;
+                }
+
+                body {
+                    padding: 0.5in 0.7in;
+                    color: var(--color-slate-900);
+                    /* Repeat the padding on every printed page, not just the
+                       first and last, so page 2 keeps its top margin. */
+                    box-decoration-break: clone;
+                    -webkit-box-decoration-break: clone;
+                }
+
+                section {
+                    break-inside: avoid;
+                }
+
+                /* Experience is taller than a page,
+                   so keeping them whole leaves a mostly blank page before
+                   them. Let them split between bullets instead, never
+                   inside one, and keep headings with what follows. */
+                section[aria-labelledby="experience-heading"] {
+                    break-inside: auto;
+                }
+
+                .resume-body ul > li {
+                    break-inside: avoid;
+                }
+
+                .resume-body h3,
+                .resume-body h4,
+                .resume-body li > div:first-child {
+                    break-after: avoid;
+                }
+
+                .resume-label {
+                    font-family: var(--font-header);
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    color: var(--color-primary-900);
+                    padding-top: 0;
+                }
+
+                .resume-body,
+                .resume-body dd,
+                .resume-body li,
+                .resume-body p {
+                    color: var(--color-slate-800);
+                }
+
+                .resume-meta {
+                    color: var(--color-slate-600);
+                }
+            }
+        </style>
+    </head>
+
+    <body class="bg-white print:bg-white">
+        <header class="contained pt-8 sm:pt-12 print:hidden">
+            {{ template "nav-start" true }}
+            {{ template "crumb-sep" "" }}
+            <li class="min-w-0 truncate text-primary-900" aria-current="page">
+                Resume
+            </li>
+            {{ template "nav-end" "" }}
+        </header>
+
+        <main
+            class="contained mt-14 space-y-12 sm:mt-20 resume-body print:mt-0 print:max-w-none print:space-y-5 print:px-0"
+        >
+            <section aria-labelledby="name-heading">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h1
+                            id="name-heading"
+                            class="font-header text-4xl font-bold leading-tight tracking-wide text-primary-900"
+                        >
+                            Kenton Vizdos
+                        </h1>
+                        <p
+                            class="mt-1 font-header text-xl text-primary-800"
+                        >
+                            Forward-Deployed Software Engineer
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="window.print()"
+                        class="inline-flex items-center gap-2 font-content text-sm font-medium text-primary-700 hover:text-primary-500 print:hidden"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="h-5 w-5"
+                        >
+                            <path
+                                d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2"
+                            />
+                            <path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" />
+                            <path
+                                d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z"
+                            />
+                        </svg>
+                        Print / Save as PDF
+                    </button>
+                </div>
+
+                <p
+                    class="resume-meta mt-4 flex flex-wrap gap-x-2 gap-y-1 font-content text-sm text-slate-600"
+                >
+                    <span>Richmond, VA</span>
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a href="https://kv.codes" class="hover:text-primary-700"
+                        >kv.codes</a
+                    >
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a
+                        href="https://www.linkedin.com/in/kentonvizdos/"
+                        class="hover:text-primary-700"
+                        >linkedin.com/in/kentonvizdos</a
+                    >
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a
+                        href="https://github.com/kvizdos"
+                        class="hover:text-primary-700"
+                        >github.com/kvizdos</a
+                    >
+                </p>
+                <p class="resume-meta mt-1 font-content text-sm text-slate-600">
+                    Certified Scrum Developer&reg; (2025), Product Owner&reg; (2018),
+                    ScrumMaster&reg; (2017)
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    Scrum Alliance
+                </p>
+            </section>
+
+
+            <section
+                aria-labelledby="summary-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="summary-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Summary
+                </h2>
+                <p
+                    class="max-w-[48rem] font-content leading-7 text-slate-800 print:leading-relaxed"
+                >
+                    Forward-deployed software engineer who embeds with
+                    business teams, learns how their work actually gets done,
+                    and ships the software that fixes it. Spent three-plus years
+                    deployed full-time inside Blueprint Education, moving from
+                    attendance to enrollment to marketing to a new line of
+                    business, and delivering working software every two weeks
+                    to the people who use it. Builds and runs everything in
+                    production in Go and TypeScript on AWS, from integrations
+                    with school data systems to on-call support. Comfortable
+                    turning a loosely defined problem from leadership into
+                    scope, a plan, and a launch.
+                </p>
+            </section>
+
+            <section
+                aria-labelledby="experience-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="experience-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Experience
+                </h2>
+                <ol class="max-w-[48rem] space-y-5 font-content">
+                    <li>
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-x-4"
+                        >
+                            <h3
+                                class="font-header text-xl font-semibold text-primary-900"
+                            >
+                                <a href="https://edvizion.com/" class="hover:text-primary-600">Edvizion</a>
+                                <span class="font-content text-base font-normal text-slate-600"
+                                    >&middot; Co-Founder &amp; Chief Architect</span
+                                >
+                            </h3>
+                            <p class="resume-meta text-sm text-slate-500">
+                                <time datetime="2023-06">Jun 2023</time> &ndash; Present &middot; Remote
+                            </p>
+                        </div>
+                        <p class="mt-1 leading-7 text-slate-800 print:leading-relaxed">
+                            Deployed full-time with Blueprint Education, an
+                            Arizona charter school network, embedded with one
+                            internal team at a time to find the problem, build
+                            the fix, and hand it back running.
+                        </p>
+
+                        <h4 class="mt-3 font-medium text-primary-900">
+                            Attendance Team
+                        </h4>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Worked alongside attendance staff to map their manual collection process, then built Attendance Logs to replace it: automatic roster import from the student information system (SIS), weekly guardian approval, and SIS-ready exports behind an approval gate so nothing is reported until approved.</li>
+                            <li>Attendance Logs has processed 64,000+ logs since its October 2023 launch, raised average documented instructional time by approximately 7 hours per student per week, and helped double the online school&rsquo;s revenue despite declining enrollment.</li>
+                        </ul>
+
+                        <h4 class="mt-3 font-medium text-primary-900">
+                            Enrollment Team
+                        </h4>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Replaced manual enrollment steps with automated workflows: student records requests and enrollment document verification that flags missing or unreadable records, so staff review only the exceptions.</li>
+                            <li>Ended peak-season overtime for the enrollment team; staff handled the next peak, the busiest of the year, without late nights.</li>
+                        </ul>
+
+                        <h4 class="mt-3 font-medium text-primary-900">
+                            Marketing &amp; Leadership
+                        </h4>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Worked with marketing leadership to fix enrollment funnels and clean up marketing data, so leadership could trust the numbers behind its decisions.</li>
+                            <li>Partnered with Blueprint leadership to bring a new line of business online, <a href="https://blueprintindependentstudy.com/" class="hover:text-primary-600">Blueprint Independent Study</a>, taking it from a business idea to running systems.</li>
+                            <li>Delivered in two-week sprints across every engagement, demoing working software to stakeholders and adjusting scope based on their feedback.</li>
+                        </ul>
+
+                        <h4 class="mt-3 font-medium text-primary-900">
+                            Engineering &amp; production ownership
+                        </h4>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Architected and independently operate six production systems serving 400&ndash;700 students (depending on the time of year), their families, and school staff, built in Go and TypeScript on AWS with infrastructure provisioned through Terraform.</li>
+                            <li>Built integrations with SIS and LMS rostering, LTI 1.3, and payment processing, using event-driven workflows with dead-letter queues and idempotent replay to preserve data integrity when processing fails.</li>
+                            <li>Designed OAuth 2.0 and OpenID Connect authentication with permission-based access controls for FERPA-protected student records.</li>
+                            <li>Serve as the primary on-call engineer for all six systems, owning triage, remediation, stakeholder communication, and blameless postmortems, with five written postmortems since 2024.</li>
+                            <li>Built Edvizion Brain, a Go Model Context Protocol (MCP) server that gives AI agents read-only diagnostic context from Sentry, CloudWatch Logs, and the SIS, and use Claude Code with structured plans, automated tests, and review of every change.</li>
+                        </ul>
+                    </li>
+                    <li class="break-inside-avoid">
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-x-4"
+                        >
+                            <h3
+                                class="font-header text-lg font-semibold text-primary-900"
+                            >
+                                SingleStone
+                                <span class="font-content text-base font-normal text-slate-600"
+                                    >&middot; Returning Intern, 3 Terms</span
+                                >
+                            </h3>
+                            <p class="resume-meta text-sm text-slate-500">
+                                <time datetime="2018">2018</time> &ndash; <time datetime="2021">2021</time>
+                            </p>
+                        </div>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li><span class="font-medium text-slate-900">Full Stack Engineer Intern</span> (2020&ndash;2021): built features for a serverless AWS recruitment platform in Python, with PyTest unit tests and Cypress end-to-end tests.</li>
+                            <li><span class="font-medium text-slate-900">Application Development Intern</span> (2019): built an automated chat notification announcing new sales.</li>
+                            <li><span class="font-medium text-slate-900">Web Developer Intern</span>, Reverb (now SingleStone) (2018): implemented Angular frontends with a designer.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section
+                aria-labelledby="skills-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="skills-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Skills
+                </h2>
+                <dl
+                    class="grid max-w-[48rem] gap-x-6 gap-y-1 font-content leading-7 sm:grid-cols-[7.5rem_minmax(0,1fr)] print:grid-cols-[7.5rem_minmax(0,1fr)] print:leading-relaxed"
+                >
+                    <dt class="font-medium text-primary-900">Languages</dt>
+                    <dd class="text-slate-800">Go, TypeScript, JavaScript, Python, SQL</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Frontend</dt>
+                    <dd class="text-slate-800">Web Components, Lit, HTML, CSS, accessibility, Angular</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Backend &amp; cloud</dt>
+                    <dd class="text-slate-800">REST and GraphQL APIs, event-driven systems, AWS (Lambda, ECS/Fargate, S3, API Gateway, SQS, EventBridge, CloudWatch, IAM), Terraform, Docker</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Data</dt>
+                    <dd class="text-slate-800">PostgreSQL, MongoDB, DynamoDB, Cloudflare D1, SIS/LMS rostering, LTI 1.3</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Quality</dt>
+                    <dd class="text-slate-800">Unit and end-to-end testing (Go testing, PyTest, Cypress), CI/CD, GitHub Actions, Sentry, OpenTelemetry, Prometheus, Grafana</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Identity</dt>
+                    <dd class="text-slate-800">OAuth 2.0, OpenID Connect, JWT, permission-based access control, FERPA</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Delivery</dt>
+                    <dd class="text-slate-800">Embedded discovery with business teams, two-week sprints, stakeholder demos, Scrum (CSD, CSPO, CSM)</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">AI tooling</dt>
+                    <dd class="text-slate-800">Claude Code, MCP servers, agent skills, review of AI-generated changes</dd>
+                </dl>
+            </section>
+
+            <section
+                aria-labelledby="writing-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="writing-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Writing
+                </h2>
+                <ul class="max-w-[48rem] list-disc space-y-0.5 pl-5 font-content leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                    <li><a href="/post/standardless-standards-of-edtech" class="font-medium text-primary-900 hover:text-primary-600">The Standardless Standards of EdTech</a>: why OneRoster, LTI, Ed-Fi, and SIS integrations rarely work the same way twice.</li>
+                    <li><a href="/post/authentication-vs-authorization" class="font-medium text-primary-900 hover:text-primary-600">Authentication vs. Authorization</a>: why most access-control bugs come from authorization, not authentication.</li>
+                    <li><a href="/post/bottlenecked-by-my-ssd-not-my-code-searching-roughly-3m-json-records-in-130ms" class="font-medium text-primary-900 hover:text-primary-600">Searching ~3M JSON Records in 130ms</a>: a raw-bytes JSON scanner in Go, more than 200x faster than jq.</li>
+                    <li><a href="/post/achieving-91-percent-faster-docker-builds-using-stages-and-layer-caching" class="font-medium text-primary-900 hover:text-primary-600">91% Faster Docker Builds</a>: cut CI build times from 9 minutes to 45 seconds with multi-stage builds and layer caching.</li>
+                </ul>
+            </section>
+
+            <section
+                aria-labelledby="speaking-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="speaking-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Speaking
+                </h2>
+                <ul class="max-w-[48rem] list-disc space-y-0.5 pl-5 font-content leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                    <li><span class="font-medium text-primary-900">The Integrity Illusion</span>: keynote, Maryland College Testing Association (October 2026), and three sessions at USDLA (June 2026), on the gray-market academic fraud ecosystem in distance learning.</li>
+                    <li><span class="font-medium text-primary-900">The Email Verification Protocol</span>: lightning talk, RVA Software Development User Group (November 2026), on how Chrome&rsquo;s EVP works and how it could simplify sign-up UX.</li>
+                    <li><span class="font-medium text-primary-900">Ansible: Automating Our Way Out of Poor Life Choices</span>: technical talk, Richmond VA Linux Users Group (December 2026).</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="contained mt-20 mb-10 print:hidden">
+            <p class="font-content text-sm text-slate-600">
+                &copy; Kenton Vizdos &middot;
+                <a href="/about" class="text-primary-700 hover:text-primary-500"
+                    >More about me &rarr;</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>
