@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ template "head-base" . }}
+        <link rel="canonical" href="{{ .URL }}" />
+        <!-- Role-specific variant of /resume; shared by direct link only. -->
+        <meta name="robots" content="noindex" />
+
+        <!-- Also used as the default PDF file name when saving. -->
+        <title>Kenton Vizdos - Resume</title>
+
+        <meta
+            name="description"
+            content="Resume for Kenton Vizdos, a web designer and digital accessibility specialist in Richmond, Virginia."
+        />
+        <meta property="og:title" content="Kenton Vizdos - Resume" />
+        <meta
+            property="og:description"
+            content="Web designer and front-end developer who designs and builds WCAG-compliant, user-centered interfaces, from Figma wireframes to accessibility testing."
+        />
+        <meta property="og:type" content="profile" />
+        <meta property="og:url" content="{{ .URL }}" />
+        <meta
+            property="og:image"
+            content="{{ absURL "/assets/about/og.png" }}"
+        />
+
+        <style>
+            @media print {
+                /* Zero page margin stops browsers printing their own
+                   date/title/URL headers; the margin moves to body padding. */
+                @page {
+                    size: letter;
+                    margin: 0;
+                }
+
+                /* Tailwind sizes are rem-based, so this scales the whole
+                   resume to print proportions in one place. */
+                html {
+                    font-size: 11px;
+                }
+
+                body {
+                    padding: 0.5in 0.7in;
+                    color: var(--color-slate-900);
+                    /* Repeat the padding on every printed page, not just the
+                       first and last, so page 2 keeps its top margin. */
+                    box-decoration-break: clone;
+                    -webkit-box-decoration-break: clone;
+                }
+
+                section {
+                    break-inside: avoid;
+                }
+
+                /* Experience is taller than a page,
+                   so keeping them whole leaves a mostly blank page before
+                   them. Let them split between bullets instead, never
+                   inside one, and keep headings with what follows. */
+                section[aria-labelledby="experience-heading"] {
+                    break-inside: auto;
+                }
+
+                .resume-body ul > li {
+                    break-inside: avoid;
+                }
+
+                .resume-body h3,
+                .resume-body h4,
+                .resume-body li > div:first-child {
+                    break-after: avoid;
+                }
+
+                .resume-label {
+                    font-family: var(--font-header);
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    color: var(--color-primary-900);
+                    padding-top: 0;
+                }
+
+                .resume-body,
+                .resume-body dd,
+                .resume-body li,
+                .resume-body p {
+                    color: var(--color-slate-800);
+                }
+
+                .resume-meta {
+                    color: var(--color-slate-600);
+                }
+            }
+        </style>
+    </head>
+
+    <body class="bg-white print:bg-white">
+        <header class="contained pt-8 sm:pt-12 print:hidden">
+            {{ template "nav-start" true }}
+            {{ template "crumb-sep" "" }}
+            <li class="min-w-0 truncate text-primary-900" aria-current="page">
+                Resume
+            </li>
+            {{ template "nav-end" "" }}
+        </header>
+
+        <main
+            class="contained mt-14 space-y-12 sm:mt-20 resume-body print:mt-0 print:max-w-none print:space-y-5 print:px-0"
+        >
+            <section aria-labelledby="name-heading">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h1
+                            id="name-heading"
+                            class="font-header text-4xl font-bold leading-tight tracking-wide text-primary-900"
+                        >
+                            Kenton Vizdos
+                        </h1>
+                        <p
+                            class="mt-1 font-header text-xl text-primary-800"
+                        >
+                            Web Designer &middot; UI/UX &amp; Digital Accessibility
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="window.print()"
+                        class="inline-flex items-center gap-2 font-content text-sm font-medium text-primary-700 hover:text-primary-500 print:hidden"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="h-5 w-5"
+                        >
+                            <path
+                                d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2"
+                            />
+                            <path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" />
+                            <path
+                                d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z"
+                            />
+                        </svg>
+                        Print / Save as PDF
+                    </button>
+                </div>
+
+                <p
+                    class="resume-meta mt-4 flex flex-wrap gap-x-2 gap-y-1 font-content text-sm text-slate-600"
+                >
+                    <span>Richmond, VA</span>
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a href="https://kv.codes" class="hover:text-primary-700"
+                        >kv.codes</a
+                    >
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a
+                        href="https://www.linkedin.com/in/kentonvizdos/"
+                        class="hover:text-primary-700"
+                        >linkedin.com/in/kentonvizdos</a
+                    >
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    <a
+                        href="https://github.com/kvizdos"
+                        class="hover:text-primary-700"
+                        >github.com/kvizdos</a
+                    >
+                </p>
+                <p class="resume-meta mt-1 font-content text-sm text-slate-600">
+                    Certified Scrum Developer&reg; (2025), Product Owner&reg; (2018),
+                    ScrumMaster&reg; (2017)
+                    <span aria-hidden="true" class="text-slate-300">&middot;</span>
+                    Scrum Alliance
+                </p>
+            </section>
+
+            <section
+                aria-labelledby="summary-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="summary-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Summary
+                </h2>
+                <p
+                    class="max-w-[48rem] font-content leading-7 text-slate-800 print:leading-relaxed"
+                >
+                    Web designer and front-end developer who designs
+                    accessible, user-centered interfaces and builds them, from
+                    the first Figma wireframe through semantic HTML, CSS, and
+                    screen-reader testing with VoiceOver. Designed and built WCAG-compliant
+                    web applications for an Arizona charter school network,
+                    used by students, families, and school staff, working
+                    directly with non-technical staff to turn their
+                    requirements into clear, usable workflows. Built a
+                    screen-reader-optimized restaurant menu after seeing how
+                    inaccessible PDF menus shut people out during COVID, and
+                    designed kv.codes to a 100 Lighthouse accessibility score.
+                </p>
+            </section>
+
+            <section
+                aria-labelledby="experience-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="experience-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Experience
+                </h2>
+                <ol class="max-w-[48rem] space-y-5 font-content">
+                    <li>
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-x-4"
+                        >
+                            <h3
+                                class="font-header text-xl font-semibold text-primary-900"
+                            >
+                                <a href="https://edvizion.com/" class="hover:text-primary-600">Edvizion</a>
+                                <span class="font-content text-base font-normal text-slate-600"
+                                    >&middot; Co-Founder &amp; Chief Architect</span
+                                >
+                            </h3>
+                            <p class="resume-meta text-sm text-slate-500">
+                                <time datetime="2023-06">Jun 2023</time> &ndash; Present &middot; Remote
+                            </p>
+                        </div>
+
+                        <h4 class="mt-2 font-medium text-primary-900">
+                            Accessible design &amp; front-end development
+                        </h4>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Designed and built WCAG-compliant web applications for an Arizona charter school network, applying accessibility standards from design through development and release for students, families, and school staff.</li>
+                            <li>Design interfaces and user flows in Figma, then implement them with semantic HTML, CSS, TypeScript, and Web Components, with responsive layouts, visible focus states, and keyboard support.</li>
+                            <li>Redesigned online attendance reporting into a weekly guardian approval workflow, mobile-first because over 80% of guardians submit from a phone. Radically simplified the layout so most guardians submit in about 45 seconds, and chose WCAG-compliant contrast for the primary &ldquo;Submit Time&rdquo; button over the brand colors marketing requested. Average documented instructional time rose by approximately 7 hours per student per week, across 64,000+ logs since the October 2023 launch.</li>
+                            <li>Used plain language in onboarding for an online K&ndash;12 credit recovery platform to end confusion when parents applied for their students: replaced &ldquo;Are you a parent or student?&rdquo; with &ldquo;What best describes this email address?&rdquo; and the answers &ldquo;It is a parent&rsquo;s email address&rdquo; or &ldquo;It is a student&rsquo;s email address.&rdquo;</li>
+                            <li>Identified accessibility issues on client websites and flagged them to the client&rsquo;s team so they could be fixed.</li>
+                            <li>Simplified enrollment for families and staff by automating document verification, flagging missing or unreadable records so staff review only the exceptions.</li>
+                        </ul>
+
+                        <h4 class="mt-3 font-medium text-primary-900">
+                            Stakeholder collaboration &amp; delivery
+                        </h4>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li>Worked directly with attendance, enrollment, marketing, and leadership teams to understand how their work gets done, then translated their requirements into designs and working software.</li>
+                            <li>Delivered in two-week sprints, demoing working software to non-technical stakeholders and adjusting designs based on their feedback.</li>
+                            <li>Architected and independently operate six production systems serving 400&ndash;700 students (depending on the time of year), their families, and school staff, owning releases, support, and ongoing maintenance.</li>
+                        </ul>
+                    </li>
+                    <li class="break-inside-avoid">
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-x-4"
+                        >
+                            <h3
+                                class="font-header text-lg font-semibold text-primary-900"
+                            >
+                                SingleStone
+                                <span class="font-content text-base font-normal text-slate-600"
+                                    >&middot; Returning Intern, 3 Terms</span
+                                >
+                            </h3>
+                            <p class="resume-meta text-sm text-slate-500">
+                                <time datetime="2018">2018</time> &ndash; <time datetime="2021">2021</time>
+                            </p>
+                        </div>
+                        <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-7 text-slate-800 marker:text-slate-400 print:leading-relaxed">
+                            <li><span class="font-medium text-slate-900">Full Stack Engineer Intern</span> (2020&ndash;2021): built features for a serverless AWS recruitment platform, with Cypress end-to-end tests.</li>
+                            <li><span class="font-medium text-slate-900">Web Developer Intern</span>, Reverb (now SingleStone) (2018): implemented Angular frontends from a designer&rsquo;s mockups.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section
+                aria-labelledby="projects-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="projects-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Projects
+                </h2>
+                <ul class="max-w-[48rem] space-y-3 font-content">
+                    <li>
+                        <h3 class="font-medium text-primary-900">Accessible restaurant menu</h3>
+                        <p class="leading-7 text-slate-800 print:leading-relaxed">
+                            While working as a restaurant server during COVID,
+                            saw that the PDF menus restaurants switched to were
+                            unusable with screen readers. Designed and built a
+                            web menu fully optimized for screen readers, with
+                            semantic structure so diners can move through
+                            sections and items instead of a flat PDF, and
+                            tested it with VoiceOver on macOS and iOS.
+                        </p>
+                    </li>
+                    <li>
+                        <h3 class="font-medium text-primary-900"><a href="https://kv.codes" class="hover:text-primary-600">kv.codes</a></h3>
+                        <p class="leading-7 text-slate-800 print:leading-relaxed">
+                            Designed and built a personal site and blog that
+                            scores 100 on Lighthouse accessibility, with a skip
+                            link, visible focus outlines, labelled landmarks,
+                            responsive layouts, and a consistent type system
+                            pairing Literata and IBM Plex Sans.
+                        </p>
+                    </li>
+                </ul>
+            </section>
+
+            <section
+                aria-labelledby="skills-heading"
+                class="grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[8.5rem_minmax(0,1fr)]"
+            >
+                <h2
+                    id="skills-heading"
+                    class="resume-label font-content text-sm font-medium text-slate-500 sm:pt-0.5"
+                >
+                    Skills
+                </h2>
+                <dl
+                    class="grid max-w-[48rem] gap-x-6 gap-y-1 font-content leading-7 sm:grid-cols-[7.5rem_minmax(0,1fr)] print:grid-cols-[7.5rem_minmax(0,1fr)] print:leading-relaxed"
+                >
+                    <dt class="font-medium text-primary-900">Accessibility</dt>
+                    <dd class="text-slate-800">WCAG, ARIA, semantic HTML, keyboard navigation, focus management, screen-reader optimization, accessibility remediation</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Testing</dt>
+                    <dd class="text-slate-800">Lighthouse, VoiceOver on macOS and iOS, Cypress end-to-end tests</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Design</dt>
+                    <dd class="text-slate-800">Figma wireframes, prototypes, and UI mockups; mobile-first responsive layout, typography, color contrast, plain language, user flows</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Front end</dt>
+                    <dd class="text-slate-800">HTML, CSS, Tailwind CSS, JavaScript, TypeScript, Web Components, Lit, Angular</dd>
+                    <dt class="mt-2 font-medium text-primary-900 sm:mt-0 print:mt-0">Collaboration</dt>
+                    <dd class="text-slate-800">Requirements gathering with non-technical stakeholders, two-week sprints, demos, Scrum (CSD, CSPO, CSM)</dd>
+                </dl>
+            </section>
+        </main>
+
+        <footer class="contained mt-20 mb-10 print:hidden">
+            <p class="font-content text-sm text-slate-600">
+                &copy; Kenton Vizdos &middot;
+                <a href="/about" class="text-primary-700 hover:text-primary-500"
+                    >More about me &rarr;</a
+                >
+            </p>
+        </footer>
+    </body>
+</html>
